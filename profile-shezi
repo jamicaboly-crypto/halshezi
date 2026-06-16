@@ -1,0 +1,561 @@
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  ArrowUpRight,
+  Award,
+  BarChart3,
+  Briefcase,
+  CheckCircle2,
+  ClipboardList,
+  Globe,
+  GraduationCap,
+  Link2,
+  Linkedin,
+  Mail,
+  MapPin,
+  PenTool,
+  Quote,
+  Search,
+  ShieldCheck,
+  Star,
+  Wrench,
+} from "lucide-react";
+import avatar from "@/assets/profile-avatar.jpg";
+import khushalAvatar from "@/assets/khushal-kafle.jpg";
+import testimonial1 from "@/assets/testimonial-1.jpg";
+import testimonial2 from "@/assets/testimonial-2.jpg";
+import testimonial3 from "@/assets/testimonial-3.jpg";
+import testimonial4 from "@/assets/testimonial-4.jpg";
+
+function TypewriterWords({ words, typingSpeed = 120, deletingSpeed = 60, pause = 1800 }: { words: string[]; typingSpeed?: number; deletingSpeed?: number; pause?: number }) {
+  const [displayed, setDisplayed] = useState("");
+  const [wordIndex, setWordIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentWord = words[wordIndex];
+    let timer: ReturnType<typeof setTimeout>;
+
+    if (!isDeleting && displayed === currentWord) {
+      timer = setTimeout(() => setIsDeleting(true), pause);
+    } else if (isDeleting && displayed === "") {
+      setIsDeleting(false);
+      setWordIndex((prev) => (prev + 1) % words.length);
+    } else {
+      const next = isDeleting
+        ? currentWord.slice(0, displayed.length - 1)
+        : currentWord.slice(0, displayed.length + 1);
+      timer = setTimeout(() => setDisplayed(next), isDeleting ? deletingSpeed : typingSpeed);
+    }
+
+    return () => clearTimeout(timer);
+  }, [displayed, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, pause]);
+
+  return (
+    <span className="text-foreground">
+      {displayed}
+      <span className="animate-pulse text-primary">|</span>
+    </span>
+  );
+}
+
+const testimonials = [
+  {
+    name: "David Reynolds",
+    role: "Owner, Annapolis Taxi Services",
+    avatar: testimonial1,
+    rating: 5,
+    quote:
+      "Sheraz transformed our local presence. Our GMB calls doubled within months and we started ranking #1 for the routes that actually bring revenue.",
+  },
+  {
+    name: "Amanda Carter",
+    role: "Founder, Wildfishingman.com",
+    avatar: testimonial3,
+    rating: 5,
+    quote:
+      "Our organic traffic grew steadily every month after Sheraz took over SEO. He fixed deep technical issues and built links that actually moved rankings.",
+  },
+  {
+    name: "Sarah Mitchell",
+    role: "Marketing Lead, Apk Tecch",
+    avatar: testimonial2,
+    rating: 5,
+    quote:
+      "Watching Sheraz rank a brand-new blog from zero in 4 months was impressive. Clean strategy and results that held up long after handoff.",
+  },
+  {
+    name: "Rohan Mehta",
+    role: "Growth Manager, SaaS Client",
+    avatar: testimonial4,
+    rating: 5,
+    quote:
+      "Sheraz is the rare SEO who explains the 'why' behind every move. Keyword visibility jumped 60% in one quarter and qualified demos followed.",
+  },
+];
+
+const experiences = [
+  {
+    company: "Nest Nepal",
+    role: "On-Page SEO Specialist",
+    period: "Jun 2023 — Oct 2024",
+    location: "Nepal",
+    duration: "1 yr 5 mos",
+    description:
+      "Led deep technical audits, schema implementation, and on-site optimization that improved search visibility, CTR, and lead flow.",
+  },
+  {
+    company: "Annapolis Taxi Services",
+    role: "Local Business Manager",
+    period: "Mar 2022 — Mar 2024",
+    location: "United States",
+    duration: "2 yrs 1 mo",
+    description:
+      "Owned full-stack SEO — technical, on-page, off-page, and GMB. Redesigned the site for the niche and led content across platforms.",
+  },
+  {
+    company: "Apk Tecch",
+    role: "Independent SEO Manager",
+    period: "Sep 2022 — Mar 2023",
+    location: "United States",
+    duration: "7 mos",
+    description:
+      "Built and ranked a personal blog from scratch within 4 months through on-page optimization, content strategy, and link building.",
+  },
+  {
+    company: "Wildfishingman.com",
+    role: "Senior SEO Executive",
+    period: "2022 — 2023",
+    location: "United States",
+    duration: "1 yr",
+    description:
+      "Led SEO execution and growth strategy for a niche outdoor brand, focused on organic acquisition and authority building.",
+  },
+];
+
+const skills = [
+  { icon: MapPin, title: "Local Optimization", desc: "Hyper-local SEO that wins searches in the cities and zip codes that matter." },
+  { icon: Globe, title: "Google Map Optimization", desc: "GMB profiles tuned to rank in the local pack and drive calls & directions." },
+  { icon: Wrench, title: "On-Page SEO", desc: "Schema, internal linking, intent-matched content, and CTR-focused fixes." },
+  { icon: Search, title: "Technical SEO", desc: "Audits, Core Web Vitals, indexation, crawl budget — clean foundations." },
+  { icon: Link2, title: "Link Building", desc: "Authority-rich, white-hat backlinks earned through outreach and digital PR." },
+  { icon: PenTool, title: "Content Strategy", desc: "Search-intent-driven content plans built to rank and convert." },
+  { icon: BarChart3, title: "Analytics & Reporting", desc: "GA4, Search Console & dashboards that turn data into clear next moves." },
+  { icon: ClipboardList, title: "Project Management", desc: "Roadmaps, sprints, and clear comms that keep SEO projects on track." },
+];
+
+const stats = [
+  { value: "3+", label: "Years in SEO" },
+  { value: "20+", label: "Projects Optimized" },
+  { value: "4", label: "Months to Rank" },
+  { value: "100%", label: "Obsession Level" },
+];
+
+const trustedBy = [
+  { name: "Nest Nepal", initials: "NN" },
+  { name: "Fiverr", initials: "fi" },
+  { name: "Upwork", initials: "Up" },
+  { name: "Annapolis Taxi", initials: "AT" },
+];
+
+const certifications = [
+  {
+    icon: GraduationCap,
+    title: "Bahauddin Zakariya University",
+    subtitle: "Bachelor of Information Technology",
+    period: "2020 — 2024",
+  },
+  {
+    icon: Award,
+    title: "SEO Trainee — iSkills",
+    subtitle: "Search Engine Optimization Training Program",
+    period: "2022",
+  },
+];
+
+const SectionDivider = () => (
+  <div className="container mx-auto px-6">
+    <div className="section-divider my-4" aria-hidden />
+  </div>
+);
+
+const Index = () => {
+  return (
+    <main className="min-h-screen bg-background text-foreground">
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 grid-pattern opacity-60" aria-hidden />
+        <div className="absolute inset-0 gradient-hero" aria-hidden />
+
+        <div className="container relative mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+          <div className="grid items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16">
+            <div className="max-w-2xl">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary/90 animate-hero-rise">
+                SEO &amp; GMB Specialist
+              </p>
+
+              <h1 className="text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl animate-hero-rise">
+                Sheraz{" "}
+                <span className="gradient-text animate-shimmer inline-block">Jan</span>
+              </h1>
+
+              <p
+                className="mt-5 text-xl font-medium text-muted-foreground md:text-2xl animate-hero-rise"
+                style={{ animationDelay: "120ms" }}
+              >
+                I turn Google into your best salesman — ranking websites that{" "}
+                <span className="relative inline-block min-w-[8ch] align-bottom">
+                  <TypewriterWords words={["attracts", "converts", "scales"]} />
+                </span>
+              </p>
+
+              <div
+                className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground animate-hero-rise"
+                style={{ animationDelay: "200ms" }}
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-4 w-4 text-primary" /> Pakistan · Remote worldwide
+                </span>
+                <span className="h-1 w-1 rounded-full bg-border" />
+                <span>3+ years driving organic growth</span>
+                <span className="h-1 w-1 rounded-full bg-border" />
+                <span className="inline-flex items-center gap-1.5">
+                  <Star className="h-4 w-4 fill-accent text-accent" /> 5.0 client rating
+                </span>
+              </div>
+
+              <div
+                className="mt-10 flex flex-wrap gap-3 animate-hero-rise"
+                style={{ animationDelay: "280ms" }}
+              >
+                <Button size="lg" className="gradient-primary text-primary-foreground shadow-glow transition-smooth hover:opacity-90">
+                  <Mail className="mr-2 h-4 w-4" />
+                  Get in touch
+                </Button>
+                <Button size="lg" variant="outline" className="transition-smooth hover:bg-secondary">
+                  <Linkedin className="mr-2 h-4 w-4" />
+                  LinkedIn
+                </Button>
+              </div>
+            </div>
+
+            <div className="relative flex flex-col items-center justify-self-center md:justify-self-end animate-hero-rise" style={{ animationDelay: "120ms" }}>
+              <div className="relative animate-float">
+                <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-primary/40 via-accent/30 to-transparent blur-2xl" aria-hidden />
+                <div className="relative h-56 w-56 overflow-hidden rounded-full border-2 border-primary/30 shadow-elegant md:h-72 md:w-72">
+                  <img
+                    src={avatar}
+                    alt="Sheraz Jan, SEO and GMB Expert"
+                    width={768}
+                    height={768}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+              <div className="relative mt-5 flex items-center gap-2 rounded-full border border-border/60 bg-card/90 px-4 py-2 shadow-card backdrop-blur">
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/15 text-primary">
+                  <ShieldCheck className="h-4 w-4" />
+                </div>
+                <div className="pr-1 text-xs leading-tight">
+                  <div className="font-semibold">100% White-hat</div>
+                  <div className="text-muted-foreground">Google-safe SEO</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Stats */}
+          <div className="mt-20 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            {stats.map((s) => (
+              <Card
+                key={s.label}
+                className="gradient-card border-border/60 p-5 text-center shadow-card transition-smooth hover:border-primary/40"
+              >
+                <div className="text-3xl font-bold gradient-text md:text-4xl">{s.value}</div>
+                <div className="mt-1 text-xs uppercase tracking-wider text-muted-foreground md:text-sm">
+                  {s.label}
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <SectionDivider />
+
+      {/* Skills / Expertise */}
+      <section className="container mx-auto px-6 py-20">
+        <div className="mb-12 max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Expertise</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">What I bring to the table</h2>
+          <p className="mt-4 text-muted-foreground">
+            A complete SEO system — clean technical foundations, content matched to real searches,
+            authority-rich links, and data-driven refinement.
+          </p>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {skills.map(({ icon: Icon, title, desc }, idx) => (
+            <Card
+              key={title}
+              className="group gradient-card relative overflow-hidden border-border/60 p-6 shadow-card transition-smooth hover:-translate-y-1 hover:border-primary/40 hover:shadow-glow"
+            >
+              <span className="absolute right-4 top-4 text-xs font-mono font-semibold text-muted-foreground/60">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20 transition-smooth group-hover:bg-primary group-hover:text-primary-foreground">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-semibold">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <SectionDivider />
+
+      {/* Experience intro + timeline */}
+      <section className="container mx-auto px-6 py-20">
+        <div className="mb-12 max-w-3xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Experience</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">A short story of the work so far</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            Over the last <span className="text-foreground">3+ years</span>, I&rsquo;ve worked across
+            local service businesses, niche blogs, and B2B brands — running technical audits, scaling
+            organic traffic, and turning Google Business Profiles into real revenue channels. Every
+            stage below taught me something I now bring to every new project.
+          </p>
+        </div>
+
+        <div className="space-y-5">
+          {experiences.map((exp) => (
+            <Card
+              key={exp.company + exp.period}
+              className="gradient-card group border-border/60 p-6 shadow-card transition-smooth hover:border-primary/40 md:p-8"
+            >
+              <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                <div className="flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-xl font-semibold">{exp.role}</h3>
+                    <ArrowUpRight className="h-4 w-4 text-primary opacity-0 transition-smooth group-hover:opacity-100" />
+                  </div>
+                  <p className="mt-1 text-primary">{exp.company}</p>
+                  <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{exp.description}</p>
+                </div>
+                <div className="flex shrink-0 flex-col gap-2 md:items-end">
+                  <Badge variant="secondary" className="w-fit border border-border bg-secondary/60">
+                    {exp.period}
+                  </Badge>
+                  <p className="text-xs text-muted-foreground">
+                    {exp.duration} · {exp.location}
+                  </p>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <SectionDivider />
+
+      {/* Trusted by — animated marquee */}
+      <section className="container mx-auto px-6 py-20">
+        <div className="mb-10 max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Worked with</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">Trusted by teams &amp; platforms</h2>
+          <p className="mt-3 text-muted-foreground">
+            Brands and marketplaces I&rsquo;ve delivered SEO results for.
+          </p>
+        </div>
+
+        <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-card/40 py-8">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-background to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-background to-transparent z-10" />
+          <div className="flex w-max animate-[shimmer_30s_linear_infinite] items-center gap-12 px-12 md:gap-16">
+            {[...trustedBy, ...trustedBy, ...trustedBy].map((b, i) => (
+              <div
+                key={b.name + i}
+                className="flex shrink-0 items-center gap-3 opacity-80 transition-smooth hover:opacity-100"
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-gradient-to-br from-primary/15 to-accent/15 font-bold text-foreground">
+                  {b.initials}
+                </div>
+                <span className="whitespace-nowrap text-lg font-semibold tracking-tight">
+                  {b.name}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <SectionDivider />
+
+      {/* Certifications & Education */}
+      <section className="container mx-auto px-6 py-20">
+        <div className="mb-12 max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Certifications</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">Academic background &amp; training</h2>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2">
+          {certifications.map(({ icon: Icon, title, subtitle, period }) => (
+            <Card
+              key={title}
+              className="gradient-card flex items-start gap-5 border-border/60 p-6 shadow-card transition-smooth hover:border-primary/40 md:p-8"
+            >
+              <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
+                <Icon className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold">{title}</h3>
+                <p className="mt-1 text-muted-foreground">{subtitle}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{period}</p>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <SectionDivider />
+
+      {/* About */}
+      <section className="container mx-auto px-6 py-20">
+        <div className="grid gap-12 md:grid-cols-[280px_1fr] md:gap-16">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary">About</p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">The strategy behind every ranking.</h2>
+          </div>
+          <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <p>
+              I&rsquo;m Sheraz — an SEO specialist obsessed with rankings, organic traffic, and making
+              websites perform better than they ever have. I&rsquo;ve been living and breathing SEO for
+              <span className="text-foreground"> 3+ years</span>, across real projects, real clients, and real results.
+            </p>
+            <p>
+              I love the strategy behind SEO — the way every decision, from a title tag to a backlink,
+              connects to a bigger picture. I design and execute SEO strategies that actually move the
+              needle, run deep technical audits, and fix what&rsquo;s silently killing rankings.
+            </p>
+            <p className="text-foreground">
+              My job, simply put: <span className="gradient-text font-semibold">make Google trust your website.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <SectionDivider />
+
+      {/* Testimonials */}
+      <section className="container mx-auto px-6 py-20">
+        <div className="mb-12 max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Testimonials</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">Trusted by founders &amp; teams</h2>
+        </div>
+
+        <Card className="gradient-card relative overflow-hidden border-border/60 p-8 shadow-card md:p-12">
+          <Quote className="absolute right-6 top-6 h-16 w-16 text-primary/10 md:h-24 md:w-24" aria-hidden />
+          <div className="relative">
+            <div className="mb-5 flex gap-1 text-accent" aria-label="5 star rating">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="h-5 w-5 fill-current" />
+              ))}
+            </div>
+            <blockquote className="text-lg leading-relaxed text-foreground md:text-xl">
+              &ldquo;Sheraz joined Nest Nepal as our On-Page SEO Specialist and quickly proved he was
+              one of the most dedicated people on our team. His technical audits uncovered issues
+              we&rsquo;d been missing for months, and his on-page work directly improved our search
+              visibility, CTR, and lead flow.&rdquo;
+            </blockquote>
+            <div className="mt-8 flex items-center gap-4">
+              <img
+                src={khushalAvatar}
+                alt="Kushal Kafle, CEO of Nest Nepal"
+                width={96}
+                height={96}
+                loading="lazy"
+                className="h-12 w-12 shrink-0 rounded-full border border-primary/30 object-cover shadow-glow"
+              />
+              <div>
+                <p className="font-semibold">Khushal Kafle</p>
+                <p className="text-sm text-muted-foreground">CEO, Nest Nepal</p>
+              </div>
+            </div>
+          </div>
+        </Card>
+
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {testimonials.map((t) => (
+            <Card
+              key={t.name}
+              className="gradient-card flex h-full flex-col border-border/60 p-6 shadow-card transition-smooth hover:-translate-y-1 hover:border-primary/40 hover:shadow-glow"
+            >
+              <div className="mb-4 flex gap-1 text-accent" aria-label={`${t.rating} star rating`}>
+                {Array.from({ length: t.rating }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-current" />
+                ))}
+              </div>
+              <blockquote className="flex-1 text-base leading-relaxed text-muted-foreground">
+                &ldquo;{t.quote}&rdquo;
+              </blockquote>
+              <div className="mt-6 flex items-center gap-3">
+                <img
+                  src={t.avatar}
+                  alt={`${t.name}, ${t.role}`}
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  className="h-11 w-11 shrink-0 rounded-full border border-border object-cover"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-foreground">{t.name}</p>
+                  <p className="text-xs text-muted-foreground">{t.role}</p>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <SectionDivider />
+
+      {/* CTA */}
+      <section className="container mx-auto px-6 pb-24 pt-10">
+        <Card className="relative overflow-hidden border-primary/30 p-10 text-center shadow-glow md:p-16">
+          <div className="absolute inset-0 gradient-hero opacity-80" aria-hidden />
+          <div className="relative mx-auto max-w-2xl">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm text-primary">
+              <CheckCircle2 className="h-4 w-4" />
+              Ready when you are
+            </div>
+            <h2 className="text-3xl font-bold leading-tight md:text-5xl">
+              Let&rsquo;s turn your traffic into <span className="gradient-text">real growth.</span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
+              If you want someone who&rsquo;ll care about your growth as much as you do, let&rsquo;s talk.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button size="lg" className="gradient-primary text-primary-foreground shadow-glow transition-smooth hover:opacity-90">
+                <Mail className="mr-2 h-4 w-4" />
+                Start a conversation
+              </Button>
+              <Button size="lg" variant="outline" className="transition-smooth hover:bg-secondary">
+                <Linkedin className="mr-2 h-4 w-4" />
+                Connect on LinkedIn
+              </Button>
+            </div>
+          </div>
+        </Card>
+      </section>
+
+      <footer className="border-t border-border/60 py-8 text-center text-sm text-muted-foreground">
+        © {new Date().getFullYear()} Sheraz Jan · SEO &amp; GMB Expert
+      </footer>
+    </main>
+  );
+};
+
+export default Index;
